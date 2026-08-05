@@ -221,7 +221,9 @@
             const typeColor = getTypeColor(item.type);
 
             let buttonsHTML = '';
-            if (item.links) {
+            if (item.link === '#' && !item.links) {
+                buttonsHTML = `<span class="card-dl-btn coming-soon-btn" style="background:var(--bg-card);color:var(--text-muted);cursor:not-allowed;border:1px dashed var(--border-color);box-shadow:none"><i class="fa-solid fa-clock"></i> Coming Soon</span>`;
+            } else if (item.links) {
                 item.links.forEach(link => {
                     buttonsHTML += `<a href="${link.url}" target="_blank" rel="noopener" class="card-dl-btn sm"><i class="fa-solid fa-link"></i>${link.name}</a>`;
                 });
@@ -272,10 +274,13 @@
         // Apply semester filter
         if (currentSem !== 'all') {
             filtered = filtered.filter(item => {
-                // Handle inconsistent naming like "6th Sem" vs "6th Semester"
-                const itemSem = (item.semester || '').toLowerCase();
-                const filterSem = currentSem.toLowerCase();
-                return itemSem.startsWith(filterSem.replace(' sem', ''));
+                // Normalize: extract the numeric prefix (e.g., "6th") from both strings
+                const itemSemNum = (item.semester || '').match(/^\d+\w*/);
+                const filterSemNum = currentSem.match(/^\d+\w*/);
+                if (itemSemNum && filterSemNum) {
+                    return itemSemNum[0].toLowerCase() === filterSemNum[0].toLowerCase();
+                }
+                return false;
             });
         }
 
@@ -367,7 +372,9 @@
             // Sync semester filter chips
             $$('.sem-chip').forEach(chip => chip.classList.remove('active'));
             $$('.sem-chip').forEach(chip => {
-                if (chip.textContent.trim().toLowerCase().includes(semName.toLowerCase().replace(' sem', ''))) {
+                const chipNum = chip.textContent.trim().match(/^\d+\w*/i) || chip.textContent.trim().match(/(\d+\w*)/);
+                const semNum = semName.match(/^\d+\w*/);
+                if (chipNum && semNum && chipNum[0].toLowerCase() === semNum[0].toLowerCase()) {
                     chip.classList.add('active');
                 }
             });
