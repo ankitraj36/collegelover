@@ -11,12 +11,10 @@
     const $$ = (sel) => document.querySelectorAll(sel);
     const container = $('#materialsContainer');
     const searchInput = $('#searchInput');
-    const themeToggle = $('#themeToggle');
     const menuBtn = $('#menuBtn');
     const mobileMenu = $('#mobileMenu');
     const navbar = $('#navbar');
     const backToTop = $('#backToTop');
-    const scrollProgress = $('#scrollProgress');
     const loaderScreen = $('#loaderScreen');
 
     // ═══════════════════════════════════════
@@ -28,29 +26,9 @@
         }, 1500);
     });
 
-    // ═══════════════════════════════════════
-    //  1. DARK / LIGHT THEME
-    // ═══════════════════════════════════════
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-    applyTheme(initialTheme);
-
-    function applyTheme(theme) {
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-        localStorage.setItem('theme', theme);
-        if (themeToggle) {
-            const icon = themeToggle.querySelector('i');
-            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-    }
-
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            applyTheme(isDark ? 'light' : 'dark');
-        });
-    }
+    // Ensure light mode (remove any stale dark class)
+    document.documentElement.classList.remove('dark');
+    localStorage.removeItem('theme');
 
     // ═══════════════════════════════════════
     //  2. MOBILE MENU
@@ -77,13 +55,6 @@
     window.addEventListener('scroll', () => {
         if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
         if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 500);
-        if (scrollProgress) {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            if (docHeight > 0) {
-                const scrolled = (window.scrollY / docHeight) * 100;
-                scrollProgress.style.width = scrolled + '%';
-            }
-        }
         updateActiveNavLink();
     }, { passive: true });
 
@@ -493,8 +464,7 @@
 
         function drawParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const isDark = document.documentElement.classList.contains('dark');
-            const color = isDark ? '129, 140, 248' : '99, 102, 241';
+            const color = '99, 102, 241';
 
             particles.forEach((p, i) => {
                 p.x += p.dx;
