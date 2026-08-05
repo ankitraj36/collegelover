@@ -211,7 +211,7 @@ const resources = [
         semester: "7th Sem",
         type: "PDF",
         size: "14 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1Eahid-Huko0R-oo_hP8ytp-isVDM3ty0?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Management, Technology, Environment & Society (MTES) ---
@@ -222,7 +222,7 @@ const resources = [
         semester: "7th Sem",
         type: "PPT",
         size: "100 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1-giZx4k2Qu_Hn84kqQDh4YaNjNB82Rcf?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Programming with Progressive Web Apps (PRPWA) ---
@@ -233,7 +233,7 @@ const resources = [
         semester: "7th Sem",
         type: "Lab Manual",
         size: "20 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1aG5NPggpuLFiInRqYVHDNADIOgy9U5bu?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Software Engineering at Google (SEA) ---
@@ -244,7 +244,7 @@ const resources = [
         semester: "7th Sem",
         type: "PDF",
         size: "45 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1D-3l9zqznewidze-8CNnwtc3kNr32f7b?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Deep Learning Using Python (DLUP) ---
@@ -255,7 +255,7 @@ const resources = [
         semester: "7th Sem",
         type: "PDF",
         size: "60 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1hiFH5KRNbuR_MlxkuvWUfd8gvzNF7_5A?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Data Mining & Predictive Analytics (DMPA) ---
@@ -281,7 +281,7 @@ const resources = [
         semester: "8th Sem",
         type: "PDF",
         size: "24 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1o26qAqRe8oTksRIszRtzanrehstyYwCJ?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Renewable Energy Principles (REP) ---
@@ -292,7 +292,7 @@ const resources = [
         semester: "8th Sem",
         type: "PPT",
         size: "200 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1O4sI7m81XSlnWcUH40xN7OHX8XHQTbZH?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Supply Chain Management Systems (SCMS) ---
@@ -303,7 +303,7 @@ const resources = [
         semester: "8th Sem",
         type: "PPT",
         size: "30 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1Rm_h2j9-7Y1KXAl9AtWekc8vlYp97IPa?usp=sharing" // TODO: Upload to Google Drive and paste link
     },
 
     // --- SUBJECT: Science, Technology & Indian Heritage (STAI) ---
@@ -314,7 +314,7 @@ const resources = [
         semester: "8th Sem",
         type: "PDF",
         size: "28 MB",
-        link: "#" // TODO: Upload to Google Drive and paste link
+        link: "https://drive.google.com/drive/folders/1HltxTMZjFZVtbtCTDqjBPaH4jVrziFQC?usp=sharing" // TODO: Upload to Google Drive and paste link
     }
 
 ];
